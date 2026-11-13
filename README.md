@@ -1,3 +1,5 @@
+> **This server is retired.** Aperture is now written in C# in the Halcyon repository (`HalcyonGrid/halcyon`, `InWorldz/Halcyon.Aperture`), replacing this C++ code, none of which was imported. See [MOVED.md](MOVED.md).
+
 # Halcyon Aperture asset delivery server
 
 Aperture is a simple, not quite compliant, HTTP/1.1 server that sends asset data to viewer software connected to Halcyon-based grids.
