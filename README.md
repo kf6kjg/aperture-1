@@ -1,4 +1,4 @@
-> **This server is retired.** Aperture is now written in C# in the Halcyon repository (`HalcyonGrid/halcyon`, `InWorldz/Halcyon.Aperture`), replacing this C++ code, none of which was imported. See [MOVED.md](MOVED.md).
+> **This server is retired.** Aperture is now written in C# in the Halcyon repository (`HalcyonGrid/halcyon`, `src/Halcyon.Aperture`), replacing this C++ code, none of which was imported. See [MOVED.md](MOVED.md).
 
 # Halcyon Aperture asset delivery server
 

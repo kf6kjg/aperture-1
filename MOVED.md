@@ -1,6 +1,6 @@
 # The C++ Aperture is retired; Aperture is now written in C# in the Halcyon repository
 
-Aperture, the server that sends textures and meshes to viewers, is now `InWorldz/Halcyon.Aperture` in the Halcyon
+Aperture, the server that sends textures and meshes to viewers, is now `src/Halcyon.Aperture` in the Halcyon
 repository (GitHub `HalcyonGrid/halcyon`), decided in Halcyon's ADR 0027. It is a C# executable named `aperture` on
 .NET 11, and it replaces this C++ server. **None of this repository's code was imported**: the new server is
 f-stop (`kf6kjg/f-stop`, the C# re-implementation of this one, imported with its own history), ported and extended.
@@ -17,17 +17,17 @@ control routes `ADDCAP`, `REMCAP`, `PAUSE`, `RESUME` and `LIMIT` with their toke
 maximum (319,000) is raised to at least 625,000 bytes a second. Halcyon's simulator works with it unmodified.
 `docs/aperture/api.md` in Halcyon is the protocol and lists the few differences, with reasons.
 
-**Configuration.** For one release the new server reads this server's `aperture.cfg` if it has no `aperture.ini`
-(`http_listen_port`, `caps_token`, `whip_url`, `cache_size`, `debug`); then move to `aperture.ini`
+**Configuration.** Until 11.0 the new server reads this server's `aperture.cfg` if it has no `aperture.toml`
+(`http_listen_port`, `caps_token`, `whip_url`, `cache_size`, `debug`); then move to `aperture.toml`
 (`docs/aperture/README.md` has the table). Cloud Files (`enable_cloudfiles`, `cf_*`) is gone: assets must be on WHIP.
 
 **Where things went.**
 
 | Here | In Halcyon |
 | --- | --- |
-| `aperture/request_handler.cpp`, `connection.cpp` | `InWorldz/Halcyon.Aperture/ApertureEndpoints.cs`, `AssetReply.cs`, `Capability.cs`, `CapAdministration.cs` |
-| `aperture/TokenBucket.cpp` | `InWorldz/Halcyon.Aperture/TokenBucket.cs`, `ThrottledBody.cs` |
-| `aperture/Settings.cpp`, `aperture.sample.cfg` | `InWorldz/Halcyon.Aperture/ApertureSettings.cs`, `BoostConfigFile.cs` (the old file), `bin/aperture.sample.ini` |
+| `aperture/request_handler.cpp`, `connection.cpp` | `src/Halcyon.Aperture/ApertureEndpoints.cs`, `AssetReply.cs`, `Capability.cs`, `CapAdministration.cs` |
+| `aperture/TokenBucket.cpp` | `src/Halcyon.Aperture/TokenBucket.cs`, `ThrottledBody.cs` |
+| `aperture/Settings.cpp`, `aperture.sample.cfg` | `src/Halcyon.Aperture/ApertureSettings.cs`, `BoostConfigFile.cs` (the old file), `bin/aperture.sample.toml` |
 | the WHIP client, `CloudFilesAsset` | Chattel and `Halcyon.Whip.Client`; Cloud Files was not carried over |
 
 **Not carried over:** the in-memory LRU asset cache (`cache_size`), which Chattel's disk cache replaces, and the branches
